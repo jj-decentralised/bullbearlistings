@@ -258,3 +258,117 @@ def plot_smart_money_picks(
     ax.grid(axis="x", alpha=0.2)
 
     return _save(fig, filename)
+
+
+# ---------------------------------------------------------------------------
+# PE / PS Ratio Charts
+# ---------------------------------------------------------------------------
+
+
+def plot_pe_ps_history(
+    df: pd.DataFrame, ticker: str, filename: str | None = None
+) -> Path:
+    """Dual-axis line chart of historic PE and PS ratios for a single ticker."""
+    if df.empty:
+        return None
+
+    df = df.copy()
+    df["report_period"] = pd.to_datetime(df["report_period"], errors="coerce")
+    df = df.dropna(subset=["report_period"]).sort_values("report_period")
+
+    pe = pd.to_numeric(df["pe_ratio"], errors="coerce")
+    ps = pd.to_numeric(df["ps_ratio"], errors="coerce")
+
+    fig, ax1 = plt.subplots(figsize=(14, 7))
+    fig.set_facecolor("#1a1a2e")
+    ax1.set_facecolor("#1a1a2e")
+
+    # PE ratio on primary axis
+    pe_color = COLORS["cyan"]
+    ax1.plot(df["report_period"], pe, color=pe_color, linewidth=2, marker="o",
+             markersize=4, label="PE Ratio", alpha=0.9)
+    if pe.dropna().any():
+        ax1.axhline(y=pe.median(), color=pe_color, linestyle="--", alpha=0.3,
+                     label=f"PE Median ({pe.median():.1f})")
+    ax1.set_xlabel("Report Period")
+    ax1.set_ylabel("PE Ratio", color=pe_color)
+    ax1.tick_params(axis="y", labelcolor=pe_color)
+
+    # PS ratio on secondary axis
+    ax2 = ax1.twinx()
+    ps_color = COLORS["orange"]
+    ax2.plot(df["report_period"], ps, color=ps_color, linewidth=2, marker="s",
+             markersize=4, label="PS Ratio", alpha=0.9)
+    if ps.dropna().any():
+        ax2.axhline(y=ps.median(), color=ps_color, linestyle="--", alpha=0.3,
+                     label=f"PS Median ({ps.median():.1f})")
+    ax2.set_ylabel("PS Ratio", color=ps_color)
+    ax2.tick_params(axis="y", labelcolor=ps_color)
+
+    ax1.set_title(f"{ticker} — Historic PE & PS Ratios", fontsize=14, fontweight="bold")
+
+    # Combined legend
+    lines1, labels1 = ax1.get_legend_handles_labels()
+    lines2, labels2 = ax2.get_legend_handles_labels()
+    ax1.legend(lines1 + lines2, labels1 + labels2, loc="upper left", fontsize=9)
+
+    ax1.grid(alpha=0.2)
+    ax1.xaxis.set_major_formatter(mdates.DateFormatter("%b %Y"))
+    fig.autofmt_xdate(rotation=30)
+
+    fname = filename or f"pe_ps_{ticker.lower()}.png"
+    return _save(fig, fname)
+
+
+def plot_pe_ps_comparison(
+    df: pd.DataFrame,
+    tickers: list[str],
+    filename: str = "pe_ps_comparison.png",
+) -> Path:
+    """Multi-ticker PE and PS ratio comparison with subplots."""
+    if df.empty:
+        return None
+
+    fig, (ax_pe, ax_ps) = plt.subplots(2, 1, figsize=(14, 12), sharex=True)
+    fig.set_facecolor("#1a1a2e")
+    ax_pe.set_facecolor("#1a1a2e")
+    ax_ps.set_facecolor("#1a1a2e")
+
+    color_cycle = [COLORS["cyan"], COLORS["orange"], COLORS["green"],
+                   COLORS["purple"], COLORS["red"], COLORS["blue"],
+                   COLORS["yellow"], COLORS["white"]]
+
+    for i, ticker in enumerate(tickers):
+        tdf = df[df["ticker"] == ticker].copy()
+        if tdf.empty:
+            continue
+        tdf["report_period"] = pd.to_datetime(tdf["report_period"], errors="coerce")
+        tdf = tdf.dropna(subset=["report_period"]).sort_values("report_period")
+
+        color = color_cycle[i % len(color_cycle)]
+        pe = pd.to_numeric(tdf["pe_ratio"], errors="coerce")
+        ps = pd.to_numeric(tdf["ps_ratio"], errors="coerce")
+
+        ax_pe.plot(tdf["report_period"], pe, color=color, linewidth=1.5,
+                   marker="o", markersize=3, label=ticker, alpha=0.85)
+        ax_ps.plot(tdf["report_period"], ps, color=color, linewidth=1.5,
+                   marker="s", markersize=3, label=ticker, alpha=0.85)
+
+    ax_pe.set_ylabel("PE Ratio")
+    ax_pe.set_title("PE Ratio Comparison", fontsize=14, fontweight="bold")
+    ax_pe.legend(fontsize=9)
+    ax_pe.grid(alpha=0.2)
+
+    ax_ps.set_ylabel("PS Ratio")
+    ax_ps.set_xlabel("Report Period")
+    ax_ps.set_title("PS Ratio Comparison", fontsize=14, fontweight="bold")
+    ax_ps.legend(fontsize=9)
+    ax_ps.grid(alpha=0.2)
+    ax_ps.xaxis.set_major_formatter(mdates.DateFormatter("%b %Y"))
+    fig.autofmt_xdate(rotation=30)
+
+    fig.suptitle("Historic PE & PS Ratio — Multi-Ticker Comparison",
+                 fontsize=16, fontweight="bold", y=0.98)
+    fig.tight_layout(rect=[0, 0, 1, 0.96])
+
+    return _save(fig, filename)

@@ -11,6 +11,7 @@ Usage:
     python main.py compare           # Compare Solana vs Ethereum ecosystems
     python main.py anomalies         # Find volume/liquidity anomalies
     python main.py smart-money       # Track profitable wallets
+    python main.py pe-ps             # Historic PE & PS ratio dashboard
     python main.py full              # Run all analyses
 """
 
@@ -27,6 +28,8 @@ from analysis.whale_detection import run_whale_detection
 from analysis.network_compare import run_network_comparison
 from analysis.volume_liquidity import run_volume_liquidity_analysis
 from analysis.smart_money import run_smart_money_analysis
+from analysis.pe_ps_ratios import run_pe_ps_analysis
+from financialdatasets_client import FinancialDatasetsClient
 
 
 def parse_networks(value: str) -> list[int]:
@@ -90,6 +93,25 @@ def cmd_smart_money(args, client: CodexClient):
     """Track profitable wallet activity."""
     run_smart_money_analysis(
         client, limit=args.limit, generate_charts=not args.no_charts
+    )
+
+
+def cmd_pe_ps(args, client: CodexClient):
+    """Historic PE & PS ratio dashboard."""
+    tickers = [t.strip().upper() for t in args.tickers.split(",")]
+    try:
+        fd_client = FinancialDatasetsClient()
+    except ValueError as e:
+        print(f"Error: {e}")
+        print("Create a .env file with: FINANCIAL_DATASETS_API_KEY=your_key_here")
+        sys.exit(1)
+
+    run_pe_ps_analysis(
+        fd_client,
+        tickers=tickers,
+        period=args.period,
+        limit=args.limit,
+        generate_charts=not args.no_charts,
     )
 
 
@@ -180,6 +202,21 @@ def main():
     subparsers.add_parser("compare", parents=[common], help="Compare Solana vs Ethereum ecosystems")
     subparsers.add_parser("anomalies", parents=[common], help="Find volume/liquidity anomalies")
     subparsers.add_parser("smart-money", parents=[common], help="Track profitable wallets")
+
+    pe_ps_parser = subparsers.add_parser("pe-ps", parents=[common], help="Historic PE & PS ratio dashboard")
+    pe_ps_parser.add_argument(
+        "--tickers",
+        type=str,
+        default="AAPL,MSFT,GOOGL,AMZN,META",
+        help="Comma-separated ticker symbols (default: AAPL,MSFT,GOOGL,AMZN,META)",
+    )
+    pe_ps_parser.add_argument(
+        "--period",
+        choices=["annual", "quarterly", "ttm"],
+        default="quarterly",
+        help="Reporting period (default: quarterly)",
+    )
+
     subparsers.add_parser("full", parents=[common], help="Run all analyses end-to-end")
 
     args = parser.parse_args()
@@ -202,6 +239,7 @@ def main():
         "compare": cmd_compare,
         "anomalies": cmd_anomalies,
         "smart-money": cmd_smart_money,
+        "pe-ps": cmd_pe_ps,
         "full": cmd_full,
     }
 
