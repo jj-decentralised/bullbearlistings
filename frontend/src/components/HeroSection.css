@@ -1,0 +1,44 @@
+.hero-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 20;
+  text-align: center;
+  width: 90vw;
+  pointer-events: none;
+}
+
+.hero-container h1 {
+  font-size: clamp(4.5rem, 12vw, 14rem);
+  font-weight: 700;
+  line-height: 0.85;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  color: var(--text-main);
+  margin-bottom: 2rem;
+  transform: rotate(-2deg);
+  text-shadow:
+    5px 5px 0 #F72585,
+    -4px -4px 0 #480CA8,
+    6px -3px 0 rgba(255, 84, 0, 0.8),
+    -2px 2px 0 #FFFFFF,
+    2px 2px 0 #FFFFFF,
+    2px -2px 0 #FFFFFF,
+    -2px -2px 0 #FFFFFF;
+}
+
+.hero-sub {
+  font-family: var(--font-mono);
+  font-size: 1.4rem;
+  font-weight: bold;
+  text-transform: none;
+  letter-spacing: 0.05em;
+  color: #0B132B;
+  display: inline-block;
+  border-top: 4px solid #FF5400;
+  padding-top: 0.8rem;
+  margin-top: 1rem;
+  transform: rotate(1deg);
+  border-radius: 4px;
+}
