@@ -21,6 +21,7 @@ import pandas as pd
 
 from codex_client import CodexClient
 from config import SOLANA, ETHEREUM, NETWORK_NAMES, OUTPUT_DIR
+from analysis.landing_page import generate_decentralised_landing_page
 from analysis.trending_scanner import run_scan
 from analysis.lifecycle import run_lifecycle_analysis
 from analysis.whale_detection import run_whale_detection
@@ -91,6 +92,12 @@ def cmd_smart_money(args, client: CodexClient):
     run_smart_money_analysis(
         client, limit=args.limit, generate_charts=not args.no_charts
     )
+
+
+def cmd_landing_page(args):
+    """Generate the standalone decentralised.co landing page."""
+    output_path = OUTPUT_DIR / args.filename
+    generate_decentralised_landing_page(output_path=output_path)
 
 
 def cmd_full(args, client: CodexClient):
@@ -181,6 +188,15 @@ def main():
     subparsers.add_parser("anomalies", parents=[common], help="Find volume/liquidity anomalies")
     subparsers.add_parser("smart-money", parents=[common], help="Track profitable wallets")
     subparsers.add_parser("full", parents=[common], help="Run all analyses end-to-end")
+    landing_parser = subparsers.add_parser(
+        "landing-page",
+        help="Generate a Gutenberg-inspired landing page for decentralised.co",
+    )
+    landing_parser.add_argument(
+        "--filename",
+        default="decentralised_co_landing_page.html",
+        help="HTML filename to write inside the output directory",
+    )
 
     args = parser.parse_args()
 
@@ -188,14 +204,7 @@ def main():
         parser.print_help()
         sys.exit(1)
 
-    try:
-        client = CodexClient()
-    except ValueError as e:
-        print(f"Error: {e}")
-        print("Create a .env file with: CODEX_API_KEY=your_key_here")
-        sys.exit(1)
-
-    commands = {
+    client_commands = {
         "scan": cmd_scan,
         "lifecycle": cmd_lifecycle,
         "whales": cmd_whales,
@@ -204,12 +213,28 @@ def main():
         "smart-money": cmd_smart_money,
         "full": cmd_full,
     }
+    standalone_commands = {
+        "landing-page": cmd_landing_page,
+    }
 
-    handler = commands.get(args.command)
-    if handler:
-        handler(args, client)
-    else:
+    standalone_handler = standalone_commands.get(args.command)
+    if standalone_handler:
+        standalone_handler(args)
+        return
+
+    handler = client_commands.get(args.command)
+    if not handler:
         parser.print_help()
+        return
+
+    try:
+        client = CodexClient()
+    except ValueError as e:
+        print(f"Error: {e}")
+        print("Create a .env file with: CODEX_API_KEY=your_key_here")
+        sys.exit(1)
+
+    handler(args, client)
 
 
 if __name__ == "__main__":
