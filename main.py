@@ -12,22 +12,14 @@ Usage:
     python main.py anomalies         # Find volume/liquidity anomalies
     python main.py smart-money       # Track profitable wallets
     python main.py full              # Run all analyses
+    python main.py landing-page      # Generate the decentralised.co landing page
 """
 
 import argparse
 import sys
 
-import pandas as pd
-
-from codex_client import CodexClient
-from config import SOLANA, ETHEREUM, NETWORK_NAMES, OUTPUT_DIR
+from config import SOLANA, ETHEREUM, OUTPUT_DIR
 from analysis.landing_page import generate_decentralised_landing_page
-from analysis.trending_scanner import run_scan
-from analysis.lifecycle import run_lifecycle_analysis
-from analysis.whale_detection import run_whale_detection
-from analysis.network_compare import run_network_comparison
-from analysis.volume_liquidity import run_volume_liquidity_analysis
-from analysis.smart_money import run_smart_money_analysis
 
 
 def parse_networks(value: str) -> list[int]:
@@ -40,8 +32,10 @@ def parse_networks(value: str) -> list[int]:
     return mapping.get(value.lower(), [SOLANA, ETHEREUM])
 
 
-def load_scan_data() -> pd.DataFrame:
+def load_scan_data():
     """Load scan results from CSV (produced by the scan command)."""
+    import pandas as pd
+
     csv_path = OUTPUT_DIR / "trending_meme_coins.csv"
     if not csv_path.exists():
         print(f"Error: No scan data found at {csv_path}")
@@ -50,45 +44,57 @@ def load_scan_data() -> pd.DataFrame:
     return pd.read_csv(csv_path)
 
 
-def cmd_scan(args, client: CodexClient):
+def cmd_scan(args, client):
     """Discover trending meme coins."""
+    from analysis.trending_scanner import run_scan
+
     networks = parse_networks(args.network)
     run_scan(client, networks=networks, limit=args.limit, generate_charts=not args.no_charts)
 
 
-def cmd_lifecycle(args, client: CodexClient):
+def cmd_lifecycle(args, client):
     """Analyze token lifecycle phases."""
+    from analysis.lifecycle import run_lifecycle_analysis
+
     scan_df = load_scan_data()
     run_lifecycle_analysis(
         client, scan_df, limit=args.limit, generate_charts=not args.no_charts
     )
 
 
-def cmd_whales(args, client: CodexClient):
+def cmd_whales(args, client):
     """Detect whale/insider manipulation patterns."""
+    from analysis.whale_detection import run_whale_detection
+
     scan_df = load_scan_data()
     run_whale_detection(
         client, scan_df, limit=args.limit, generate_charts=not args.no_charts
     )
 
 
-def cmd_compare(args, client: CodexClient):
+def cmd_compare(args, client):
     """Compare Solana vs Ethereum meme coin ecosystems."""
+    from analysis.network_compare import run_network_comparison
+
     run_network_comparison(
         client, limit=args.limit, generate_charts=not args.no_charts
     )
 
 
-def cmd_anomalies(args, client: CodexClient):
+def cmd_anomalies(args, client):
     """Find volume/liquidity anomalies."""
+    from analysis.volume_liquidity import run_volume_liquidity_analysis
+
     scan_df = load_scan_data()
     run_volume_liquidity_analysis(
         client, scan_df, generate_charts=not args.no_charts
     )
 
 
-def cmd_smart_money(args, client: CodexClient):
+def cmd_smart_money(args, client):
     """Track profitable wallet activity."""
+    from analysis.smart_money import run_smart_money_analysis
+
     run_smart_money_analysis(
         client, limit=args.limit, generate_charts=not args.no_charts
     )
@@ -100,8 +106,15 @@ def cmd_landing_page(args):
     generate_decentralised_landing_page(output_path=output_path)
 
 
-def cmd_full(args, client: CodexClient):
+def cmd_full(args, client):
     """Run all analyses end-to-end."""
+    from analysis.lifecycle import run_lifecycle_analysis
+    from analysis.network_compare import run_network_comparison
+    from analysis.smart_money import run_smart_money_analysis
+    from analysis.trending_scanner import run_scan
+    from analysis.volume_liquidity import run_volume_liquidity_analysis
+    from analysis.whale_detection import run_whale_detection
+
     networks = parse_networks(args.network)
     no_charts = args.no_charts
 
@@ -228,6 +241,8 @@ def main():
         return
 
     try:
+        from codex_client import CodexClient
+
         client = CodexClient()
     except ValueError as e:
         print(f"Error: {e}")
