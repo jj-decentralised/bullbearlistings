@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>decentralised.co - A hand-pressed internet</title>
+    <meta
+      name="description"
+      content="A Gutenberg-inspired landing page concept for decentralised.co, built around the ritual of setting type by hand, inking the forme, and pulling the press."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="paper-noise" aria-hidden="true"></div>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="decentralised.co home">
+        <span class="brand-mark">dc</span>
+        <span class="brand-name">decentralised.co</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#mechanics">Mechanics</a>
+        <a href="#principles">Principles</a>
+        <a href="#dispatch">Dispatch</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Manual pressure. Public distribution.</p>
+          <h1>The hand press for the next internet.</h1>
+          <p class="lede">
+            Gutenberg's workshop was not instant. Type was set by hand, ink was
+            rolled deliberately, the forme was locked tight, and every sheet had
+            to earn its impression. decentralised.co should feel the same:
+            crafted, tactile, and impossible to fake.
+          </p>
+
+          <div class="hero-actions">
+            <button class="primary-action" id="press-toggle" type="button">
+              Pull the press
+            </button>
+            <a class="secondary-action" href="#mechanics">See the mechanism</a>
+          </div>
+
+          <dl class="hero-metrics">
+            <div>
+              <dt>Set by hand</dt>
+              <dd>protocols assembled like movable type</dd>
+            </div>
+            <div>
+              <dt>Inked with intent</dt>
+              <dd>stories given weight before they spread</dd>
+            </div>
+            <div>
+              <dt>Pressed into public record</dt>
+              <dd>ideas released as durable copies</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="press-panel">
+          <div class="panel-header">
+            <span>Workshop No. 1454</span>
+            <span class="status-dot">
+              <span class="dot"></span>
+              <strong id="press-status">Ready for impression</strong>
+            </span>
+          </div>
+
+          <div class="press-card">
+            <div class="press-machine" id="press-machine" data-state="idle">
+              <div class="press-top">
+                <div class="press-beam"></div>
+                <div class="press-screw"></div>
+                <div class="press-platen"></div>
+              </div>
+
+              <div class="press-body">
+                <div class="press-column left"></div>
+                <div class="press-column right"></div>
+                <div class="press-bed">
+                  <div class="type-forme">
+                    <span>ledger</span>
+                    <span>signal</span>
+                    <span>trust</span>
+                    <span>proof</span>
+                    <span>commons</span>
+                    <span>agency</span>
+                  </div>
+                  <div class="paper-sheet">
+                    <div class="sheet-impression">
+                      <span>decentralised</span>
+                      <small>printed with pressure, not permission</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="press-handle-wrap">
+                <div class="press-handle" id="press-handle"></div>
+              </div>
+            </div>
+
+            <ol class="press-steps">
+              <li class="active">
+                <span>01</span>
+                Compose the type by hand.
+              </li>
+              <li>
+                <span>02</span>
+                Ink the forme until every surface is alive.
+              </li>
+              <li>
+                <span>03</span>
+                Pull the bar and apply public pressure.
+              </li>
+              <li>
+                <span>04</span>
+                Release the sheet into the commons.
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="mechanics section" id="mechanics">
+        <div class="section-heading">
+          <p class="eyebrow">The mechanism</p>
+          <h2>Translate the manual print shop into a digital landing page.</h2>
+        </div>
+
+        <div class="mechanics-grid">
+          <article class="mechanic-card">
+            <p class="card-number">I</p>
+            <h3>Movable type</h3>
+            <p>
+              Each message block should feel individually placed, as if the
+              homepage was composed from modular pieces rather than poured from a
+              template.
+            </p>
+          </article>
+
+          <article class="mechanic-card">
+            <p class="card-number">II</p>
+            <h3>Ink and imperfection</h3>
+            <p>
+              Slight gradients, paper textures, and offset shadows recreate the
+              tactile mess of ink transfer without making the page feel old or
+              dusty.
+            </p>
+          </article>
+
+          <article class="mechanic-card">
+            <p class="card-number">III</p>
+            <h3>Pressure as proof</h3>
+            <p>
+              Motion should be sparse but meaningful. One pull of the press
+              changes the whole composition, reinforcing that publication is an
+              intentional act.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="principles section" id="principles">
+        <div class="section-heading">
+          <p class="eyebrow">Editorial principles</p>
+          <h2>How decentralised.co can feel less like a feed and more like a first edition.</h2>
+        </div>
+
+        <div class="principles-layout">
+          <div class="principle-stack">
+            <article class="principle">
+              <h3>Compose slowly</h3>
+              <p>
+                Typography leads the experience. Large serif headlines meet
+                precise sans-serif annotations, echoing the tension between craft
+                and protocol.
+              </p>
+            </article>
+            <article class="principle">
+              <h3>Show the apparatus</h3>
+              <p>
+                The page should hint at rails, guides, margins, and calibrated
+                marks, so visitors can sense the system that holds the edition
+                together.
+              </p>
+            </article>
+            <article class="principle">
+              <h3>Print for repeatability</h3>
+              <p>
+                The strongest comparison to Gutenberg is not nostalgia, but the
+                repeatable production of trustworthy copies. Use rhythm,
+                structure, and restraint.
+              </p>
+            </article>
+          </div>
+
+          <aside class="specimen-sheet">
+            <p class="specimen-label">Specimen sheet</p>
+            <blockquote>
+              "Before mass publication came speed, there was alignment,
+              lockup, pressure, and a hand on the bar."
+            </blockquote>
+
+            <div class="specimen-grid">
+              <div>
+                <span>Type case</span>
+                <strong>Modular content blocks</strong>
+              </div>
+              <div>
+                <span>Ink balls</span>
+                <strong>Dense visual emphasis</strong>
+              </div>
+              <div>
+                <span>Platen pressure</span>
+                <strong>Intentional motion</strong>
+              </div>
+              <div>
+                <span>Printed sheet</span>
+                <strong>Portable trust</strong>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="dispatch section" id="dispatch">
+        <div class="dispatch-copy">
+          <p class="eyebrow">Final pull</p>
+          <h2>Publish the page like a statement, not a splash screen.</h2>
+          <p>
+            This concept treats the landing page as a machine for making durable
+            impressions. The visual system references Gutenberg's manual press,
+            but the tone stays current: editorial, sovereign, and made for a
+            networked public.
+          </p>
+        </div>
+
+        <form class="dispatch-form">
+          <label for="email">Receive the next edition</label>
+          <div class="form-row">
+            <input
+              id="email"
+              name="email"
+              type="email"
+              placeholder="printer@decentralised.co"
+            />
+            <button type="submit">Join the dispatch</button>
+          </div>
+          <p class="form-note">
+            No spam. Only dispatches worth setting in type.
+          </p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>decentralised.co</p>
+      <p>Set type. Ink ideas. Release copies.</p>
+    </footer>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
