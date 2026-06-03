@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>decentralised.co — Set in Type, Built on‑Chain</title>
+    <meta
+      name="description"
+      content="Independent research on the open economy — composed letter by letter, in the tradition of Gutenberg's press."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@300;400;500&family=UnifrakturCook:wght@700&family=UnifrakturMaguntia&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- =====================================================
+         Paper texture & deckle edge
+         ===================================================== -->
+    <div class="paper-grain" aria-hidden="true"></div>
+
+    <!-- =====================================================
+         Top marque
+         ===================================================== -->
+    <header class="marque" role="banner">
+      <div class="marque__inner">
+        <a class="mark" href="#top" aria-label="decentralised.co — home">
+          <span class="mark__fraktur">D</span>
+          <span class="mark__wordmark">
+            <span class="mark__line">decentralised</span>
+            <span class="mark__sub">— dot co —</span>
+          </span>
+        </a>
+
+        <nav class="nav" aria-label="primary">
+          <a href="#press">The Press</a>
+          <a href="#case">Type Case</a>
+          <a href="#impressions">Impressions</a>
+          <a href="#colophon">Colophon</a>
+        </nav>
+
+        <a class="nav__cta" href="#subscribe">Subscribe</a>
+      </div>
+      <div class="marque__rule" aria-hidden="true"></div>
+    </header>
+
+    <main id="top">
+      <!-- =====================================================
+           Hero — incunabulum opening page
+           ===================================================== -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero__edition">
+          <span>Vol. MMXXVI</span>
+          <span class="hero__edition-mark">✠</span>
+          <span>No. CCXVI</span>
+          <span class="hero__edition-mark">✠</span>
+          <span>The Open Economy, Re‑set Each Week</span>
+        </div>
+
+        <h1 id="hero-title" class="hero__title">
+          <span class="dropcap" aria-hidden="true">D</span><span class="sr-only">D</span
+          >ecentralised<span class="hero__dot">.</span>co
+        </h1>
+
+        <p class="hero__deck">
+          Independent research on crypto, capital and the open internet —
+          <em>composed letter by letter</em>, in the tradition of a 15th‑century press.
+        </p>
+
+        <p class="hero__lede">
+          Five centuries before tokens, a goldsmith in Mainz arranged tiny lead glyphs into a
+          wooden frame, inked them with an oil‑black mixture, and pulled a long lever called
+          <em>the devil's tail</em>. The result was an object that could be copied without a
+          scribe — knowledge, made permissionless.
+          <span class="rubric"
+            >We are still in that business, only the type has gone on‑chain.</span
+          >
+        </p>
+
+        <div class="hero__cta-row">
+          <a class="btn btn--primary" href="#press">
+            <span class="btn__lever" aria-hidden="true"></span>
+            Pull the lever
+          </a>
+          <a class="btn btn--ghost" href="#impressions">Read the latest impression</a>
+        </div>
+
+        <!-- Tiny ornamental rule -->
+        <div class="ornament" aria-hidden="true">
+          <span></span>❦<span></span>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           THE PRESS — interactive 5‑step animation
+           ===================================================== -->
+      <section id="press" class="press" aria-labelledby="press-title">
+        <header class="section-head">
+          <p class="section-head__kicker">Folio I</p>
+          <h2 id="press-title" class="section-head__title">
+            How a thought becomes <em>an impression</em>
+          </h2>
+          <p class="section-head__lede">
+            Gutenberg's press worked in five deliberate motions. Every essay we publish moves
+            through the same five — only the ink is now made of attention, and the paper of
+            screens.
+          </p>
+        </header>
+
+        <div class="press__stage">
+          <!-- Press apparatus, drawn in SVG so we can animate parts -->
+          <svg
+            class="press__svg"
+            viewBox="0 0 720 520"
+            role="img"
+            aria-label="A wooden screw printing press in side elevation."
+          >
+            <!-- Shadow on floor -->
+            <ellipse cx="360" cy="500" rx="270" ry="10" fill="rgba(26,20,16,0.18)" />
+
+            <!-- Floor planks -->
+            <g class="press__floor">
+              <rect x="40" y="486" width="640" height="14" fill="#7a5a35" />
+              <line x1="200" y1="486" x2="200" y2="500" stroke="#3b2a18" stroke-width="1" />
+              <line x1="360" y1="486" x2="360" y2="500" stroke="#3b2a18" stroke-width="1" />
+              <line x1="520" y1="486" x2="520" y2="500" stroke="#3b2a18" stroke-width="1" />
+            </g>
+
+            <!-- Frame: two upright posts -->
+            <rect x="120" y="60" width="34" height="426" fill="#5b3a1f" />
+            <rect x="566" y="60" width="34" height="426" fill="#5b3a1f" />
+            <!-- Wood-grain hints -->
+            <line x1="137" y1="80" x2="137" y2="470" stroke="#3a2410" stroke-width="1" opacity=".6"/>
+            <line x1="583" y1="80" x2="583" y2="470" stroke="#3a2410" stroke-width="1" opacity=".6"/>
+
+            <!-- Top beam -->
+            <rect x="100" y="60" width="520" height="40" fill="#6b4528" />
+            <rect x="100" y="60" width="520" height="6" fill="#3a2410" />
+
+            <!-- Decorative pegs -->
+            <circle cx="135" cy="80" r="4" fill="#2a1a0a" />
+            <circle cx="585" cy="80" r="4" fill="#2a1a0a" />
+
+            <!-- Bottom cross beam (where the bed sits) -->
+            <rect x="100" y="380" width="520" height="22" fill="#6b4528" />
+
+            <!-- Screw shaft (vertical) -->
+            <rect x="354" y="100" width="12" height="160" fill="#8a6a3a" />
+            <!-- Screw threads, faint -->
+            <g stroke="#3a2410" stroke-width="1" opacity=".7">
+              <line x1="354" y1="118" x2="366" y2="124" />
+              <line x1="354" y1="138" x2="366" y2="144" />
+              <line x1="354" y1="158" x2="366" y2="164" />
+              <line x1="354" y1="178" x2="366" y2="184" />
+              <line x1="354" y1="198" x2="366" y2="204" />
+              <line x1="354" y1="218" x2="366" y2="224" />
+              <line x1="354" y1="238" x2="366" y2="244" />
+            </g>
+
+            <!-- Lever ("devil's tail") - pivots on the screw head -->
+            <g class="press__lever" transform-origin="360 110">
+              <rect x="360" y="104" width="240" height="12" rx="3" fill="#7a5a35" />
+              <circle cx="592" cy="110" r="14" fill="#3a2410" />
+              <circle cx="592" cy="110" r="5" fill="#a8261e" />
+            </g>
+
+            <!-- Platen (the descending wooden block) -->
+            <g class="press__platen">
+              <rect x="240" y="248" width="240" height="28" rx="2" fill="#6b4528" />
+              <rect x="240" y="248" width="240" height="6" fill="#3a2410" />
+              <rect x="354" y="240" width="12" height="10" fill="#8a6a3a" />
+            </g>
+
+            <!-- Tympan + frisket (paper holder) -->
+            <g class="press__tympan">
+              <rect x="232" y="358" width="256" height="22" rx="2" fill="#3a2410" />
+              <!-- Paper -->
+              <rect class="press__paper" x="248" y="346" width="224" height="16" fill="#f7eed6" />
+              <!-- Printed text on paper, hidden until reveal -->
+              <g class="press__paper-text">
+                <text
+                  x="360"
+                  y="358"
+                  text-anchor="middle"
+                  font-family="UnifrakturCook, serif"
+                  font-size="12"
+                  fill="#1a1410"
+                >
+                  Decentralised
+                </text>
+              </g>
+            </g>
+
+            <!-- Bed / coffin where type sits -->
+            <rect x="220" y="402" width="280" height="20" fill="#3a2410" />
+            <!-- The type forme, locked -->
+            <g class="press__forme">
+              <rect x="232" y="396" width="256" height="10" fill="#1a1410" />
+              <!-- Tiny letterforms -->
+              <g fill="#c9a86a" font-family="UnifrakturCook, serif" font-size="9">
+                <text x="240" y="404">D</text>
+                <text x="252" y="404">E</text>
+                <text x="264" y="404">C</text>
+                <text x="276" y="404">E</text>
+                <text x="288" y="404">N</text>
+                <text x="300" y="404">T</text>
+                <text x="312" y="404">R</text>
+                <text x="324" y="404">A</text>
+                <text x="336" y="404">L</text>
+                <text x="348" y="404">I</text>
+                <text x="360" y="404">S</text>
+                <text x="372" y="404">E</text>
+                <text x="384" y="404">D</text>
+              </g>
+            </g>
+
+            <!-- Ink balls (dabbers) -->
+            <g class="press__inkballs">
+              <g class="press__inkball press__inkball--left">
+                <circle cx="170" cy="430" r="22" fill="#1a1410" />
+                <rect x="166" y="440" width="8" height="40" fill="#5b3a1f" />
+              </g>
+              <g class="press__inkball press__inkball--right">
+                <circle cx="550" cy="430" r="22" fill="#1a1410" />
+                <rect x="546" y="440" width="8" height="40" fill="#5b3a1f" />
+              </g>
+            </g>
+
+            <!-- Loose movable type tray (left foreground) -->
+            <g class="press__tray" aria-hidden="true">
+              <rect x="40" y="440" width="60" height="46" fill="#3a2410" />
+              <g fill="#c9a86a" font-family="UnifrakturCook, serif" font-size="10">
+                <text x="46" y="455">A</text><text x="58" y="455">B</text>
+                <text x="70" y="455">C</text><text x="82" y="455">D</text>
+                <text x="46" y="468">E</text><text x="58" y="468">F</text>
+                <text x="70" y="468">G</text><text x="82" y="468">H</text>
+                <text x="46" y="481">I</text><text x="58" y="481">J</text>
+                <text x="70" y="481">K</text><text x="82" y="481">L</text>
+              </g>
+            </g>
+          </svg>
+
+          <!-- Step controller -->
+          <ol class="press__steps" aria-label="Steps of the printing process">
+            <li class="press__step is-active" data-step="1">
+              <button type="button" data-go="1">
+                <span class="press__step-num">I.</span>
+                <span class="press__step-name">Compose</span>
+              </button>
+              <p class="press__step-copy">
+                Letters are picked from the case one by one and set into a composing stick.
+                <em>An argument is built from primitives.</em>
+              </p>
+            </li>
+            <li class="press__step" data-step="2">
+              <button type="button" data-go="2">
+                <span class="press__step-num">II.</span>
+                <span class="press__step-name">Lock the forme</span>
+              </button>
+              <p class="press__step-copy">
+                The type is wedged into a frame so nothing shifts under pressure.
+                <em>Sources are cited; the thesis is committed.</em>
+              </p>
+            </li>
+            <li class="press__step" data-step="3">
+              <button type="button" data-go="3">
+                <span class="press__step-num">III.</span>
+                <span class="press__step-name">Ink</span>
+              </button>
+              <p class="press__step-copy">
+                Two leather balls dab a sticky lamp‑black ink across the raised faces.
+                <em>The draft meets editing — and a little colour.</em>
+              </p>
+            </li>
+            <li class="press__step" data-step="4">
+              <button type="button" data-go="4">
+                <span class="press__step-num">IV.</span>
+                <span class="press__step-name">Press</span>
+              </button>
+              <p class="press__step-copy">
+                The lever is pulled, the screw drives the platen, paper meets type for a single
+                breath. <em>Ship.</em>
+              </p>
+            </li>
+            <li class="press__step" data-step="5">
+              <button type="button" data-go="5">
+                <span class="press__step-num">V.</span>
+                <span class="press__step-name">Reveal</span>
+              </button>
+              <p class="press__step-copy">
+                The frisket lifts. A clean impression — identical, repeatable, portable.
+                <em>An idea, now permissionless.</em>
+              </p>
+            </li>
+          </ol>
+
+          <div class="press__controls">
+            <button class="press__pull" id="pullLever" type="button">
+              <span aria-hidden="true">↺</span> Pull the lever
+            </button>
+            <span class="press__readout" id="pressReadout" aria-live="polite">
+              Step I of V — Compose
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           TYPE CASE — pillars of coverage as letter blocks
+           ===================================================== -->
+      <section id="case" class="case" aria-labelledby="case-title">
+        <header class="section-head">
+          <p class="section-head__kicker">Folio II</p>
+          <h2 id="case-title" class="section-head__title">
+            The <em>California job case</em>
+          </h2>
+          <p class="section-head__lede">
+            Every printer arranged their drawer of type in a particular order — the most‑used
+            glyphs nearest the hand. Below: the topics we reach for first.
+          </p>
+        </header>
+
+        <div class="case__grid" role="list">
+          <article class="case__cell case__cell--lg" role="listitem">
+            <span class="case__glyph">A</span>
+            <h3>On‑chain capital</h3>
+            <p>
+              Stablecoins, lending, market structure, and the slow remittance of finance from
+              bank rails to public ledgers.
+            </p>
+          </article>
+          <article class="case__cell" role="listitem">
+            <span class="case__glyph">Æ</span>
+            <h3>Protocol design</h3>
+            <p>Mechanism, incentive, governance.</p>
+          </article>
+          <article class="case__cell" role="listitem">
+            <span class="case__glyph">¶</span>
+            <h3>Narrative</h3>
+            <p>How stories move price — and people.</p>
+          </article>
+          <article class="case__cell case__cell--md" role="listitem">
+            <span class="case__glyph">§</span>
+            <h3>Founders &amp; firms</h3>
+            <p>
+              Long conversations with the people building the rails. We try to leave with the
+              <em>why</em>, not the pitch.
+            </p>
+          </article>
+          <article class="case__cell" role="listitem">
+            <span class="case__glyph">℞</span>
+            <h3>Data</h3>
+            <p>Charts that survive the cycle.</p>
+          </article>
+          <article class="case__cell" role="listitem">
+            <span class="case__glyph">☞</span>
+            <h3>The open internet</h3>
+            <p>AI, identity, attention.</p>
+          </article>
+          <article class="case__cell case__cell--md" role="listitem">
+            <span class="case__glyph">Œ</span>
+            <h3>Macro &amp; emerging markets</h3>
+            <p>
+              Capital flows from Lagos to Manila, and what they teach us about the next billion
+              users of an open economy.
+            </p>
+          </article>
+          <article class="case__cell" role="listitem">
+            <span class="case__glyph">∞</span>
+            <h3>Long arcs</h3>
+            <p>Five‑century views, when needed.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           IMPRESSIONS — broadsheets / latest essays
+           ===================================================== -->
+      <section id="impressions" class="impressions" aria-labelledby="impressions-title">
+        <header class="section-head">
+          <p class="section-head__kicker">Folio III</p>
+          <h2 id="impressions-title" class="section-head__title">
+            Recent <em>impressions</em>
+          </h2>
+          <p class="section-head__lede">
+            Pulled fresh from the bed. Each piece is set, edited, and signed before it leaves the
+            shop.
+          </p>
+        </header>
+
+        <div class="impressions__grid">
+          <article class="sheet">
+            <div class="sheet__top">
+              <span class="sheet__no">№ 216</span>
+              <span class="sheet__date">III · VI · MMXXVI</span>
+            </div>
+            <h3 class="sheet__title">
+              <span class="sheet__dropcap">S</span>tablecoins, finally arriving
+            </h3>
+            <p class="sheet__deck">
+              How a quiet category became the first piece of crypto infrastructure that banks,
+              regulators and small merchants all reach for at once.
+            </p>
+            <div class="sheet__meta">
+              <span>Joel John</span>
+              <span>·</span>
+              <span>22 min read</span>
+            </div>
+          </article>
+
+          <article class="sheet">
+            <div class="sheet__top">
+              <span class="sheet__no">№ 215</span>
+              <span class="sheet__date">XXVII · V · MMXXVI</span>
+            </div>
+            <h3 class="sheet__title">
+              <span class="sheet__dropcap">A</span> field guide to on‑chain credit
+            </h3>
+            <p class="sheet__deck">
+              Twelve quarters of lending data, five protocols compared, and the case for credit
+              as the next great export of public chains.
+            </p>
+            <div class="sheet__meta">
+              <span>Saurabh Deshpande</span>
+              <span>·</span>
+              <span>17 min read</span>
+            </div>
+          </article>
+
+          <article class="sheet">
+            <div class="sheet__top">
+              <span class="sheet__no">№ 214</span>
+              <span class="sheet__date">XX · V · MMXXVI</span>
+            </div>
+            <h3 class="sheet__title">
+              <span class="sheet__dropcap">T</span>he attention press
+            </h3>
+            <p class="sheet__deck">
+              Memes, models and money‑markets share one substrate now. A look at the new media
+              economy, with charts.
+            </p>
+            <div class="sheet__meta">
+              <span>The Editors</span>
+              <span>·</span>
+              <span>14 min read</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="ornament" aria-hidden="true"><span></span>❦<span></span></div>
+      </section>
+
+      <!-- =====================================================
+           SUBSCRIBE — pull the lever
+           ===================================================== -->
+      <section id="subscribe" class="subscribe" aria-labelledby="subscribe-title">
+        <div class="subscribe__inner">
+          <p class="section-head__kicker">Folio IV</p>
+          <h2 id="subscribe-title" class="subscribe__title">
+            Receive each new <em>impression</em>
+          </h2>
+          <p class="subscribe__lede">
+            One letter a week, set carefully and sent without ceremony. Free. No tracking
+            pixels, no boilerplate sponsors.
+          </p>
+
+          <form class="subscribe__form" id="subscribeForm" novalidate>
+            <label class="sr-only" for="emailInput">Email address</label>
+            <input
+              id="emailInput"
+              name="email"
+              type="email"
+              required
+              placeholder="your.address@somewhere.tld"
+              autocomplete="email"
+            />
+            <button class="btn btn--primary subscribe__btn" type="submit">
+              <span class="btn__lever" aria-hidden="true"></span>
+              Pull the lever
+            </button>
+          </form>
+          <p class="subscribe__note" id="subscribeNote" role="status" aria-live="polite">
+            ✠ Composed in Mainz, 1455. Updated weekly, on‑chain.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- =====================================================
+         COLOPHON — printer's note / footer
+         ===================================================== -->
+    <footer id="colophon" class="colophon" role="contentinfo">
+      <div class="colophon__inner">
+        <h3 class="colophon__title">Colophon</h3>
+        <p>
+          This page is set in <em>EB Garamond</em> &amp; <em>Cormorant</em> (after Claude
+          Garamont, 1530) with display sorts in <em>UnifrakturCook</em> (after Johannes
+          Gutenberg's <abbr title="textura quadrata">B42</abbr>, 1455). Mono runs are
+          <em>IBM Plex Mono</em>. Inks: lamp‑black on warm laid paper, with a single rubrication
+          in vermillion.
+        </p>
+        <p>
+          The press apparatus above is rendered, not photographed — every part is an
+          <code>&lt;svg&gt;</code> animated by some forty lines of plain JavaScript. View source
+          if curious.
+        </p>
+        <div class="colophon__meta">
+          <span>© <span id="year"></span> decentralised.co</span>
+          <span>·</span>
+          <a href="#top">Return to top</a>
+          <span>·</span>
+          <span>Pulled by hand.</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
