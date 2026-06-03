@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Decentralised.co — Setting ideas in type, one impression at a time</title>
+  <meta
+    name="description"
+    content="Decentralised.co — research and writing on crypto, printed in the spirit of Gutenberg. Compose the type, ink the forme, pull the press."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Spectral:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Paper grain + ink-fleck overlay -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- ================= NAV ================= -->
+  <header class="site-nav">
+    <a class="brand" href="#top" aria-label="Decentralised.co home">
+      <span class="brand-mark">D</span>
+      <span class="brand-text">
+        <strong>Decentralised<span class="brand-dot">.</span>co</strong>
+        <em>Est. — the press for on-chain ideas</em>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#press">The Press</a>
+      <a href="#workflow">The Craft</a>
+      <a href="#broadsheet">The Broadsheet</a>
+      <a class="nav-cta" href="#subscribe">Subscribe</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="hero">
+      <div class="hero-rule" aria-hidden="true">
+        <span>No.&nbsp;001</span>
+        <span>·</span>
+        <span>The Movable Type Edition</span>
+        <span>·</span>
+        <span>Ink still wet</span>
+      </div>
+
+      <div class="hero-inner">
+        <p class="hero-eyebrow">In the tradition of Mainz, 1450</p>
+
+        <h1 class="hero-title">
+          <!-- letters get "set" into the composing stick by JS -->
+          <span class="composer" data-text="We set ideas"></span>
+          <span class="composer accent" data-text="in movable type."></span>
+        </h1>
+
+        <p class="hero-lede">
+          Decentralised.co is a writing house for crypto. Every essay is
+          composed letter by letter, inked by hand, and pressed into the
+          permanent record — the way Gutenberg meant it.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-ink" href="#press">Pull the press ↓</a>
+          <a class="btn btn-ghost" href="#broadsheet">Read today's sheet</a>
+        </div>
+
+        <!-- the composing stick that holds freshly set type -->
+        <div class="composing-stick" aria-hidden="true">
+          <span class="stick-label">composing stick</span>
+          <div class="slug-row" id="slugRow"></div>
+        </div>
+      </div>
+
+      <a class="scroll-hint" href="#press" aria-label="Scroll to the press">
+        <span></span>
+      </a>
+    </section>
+
+    <!-- ================= THE PRESS ================= -->
+    <section class="press-section" id="press">
+      <div class="section-head">
+        <span class="folio">I.</span>
+        <h2>The Impression</h2>
+        <p>
+          The heart of the workshop. Type is locked in the bed, the forme is
+          inked, paper laid on the tympan — then you <em>pull the bar</em> and
+          the platen bites down. Try it.
+        </p>
+      </div>
+
+      <!-- Interactive wooden press built in CSS/SVG -->
+      <div class="press-stage">
+        <div class="press" id="pressMachine" data-state="ready">
+          <!-- frame -->
+          <div class="press-frame">
+            <div class="frame-post left"></div>
+            <div class="frame-post right"></div>
+            <div class="frame-top">
+              <span class="frame-screw"></span>
+            </div>
+
+            <!-- the descending platen -->
+            <div class="platen" id="platen">
+              <div class="platen-face">PLATEN</div>
+            </div>
+
+            <!-- the bed with the inked forme + paper -->
+            <div class="press-bed">
+              <div class="forme" id="forme">
+                <div class="paper-sheet" id="paperSheet">
+                  <div class="printed-content" id="printedContent">
+                    <span class="drop">D</span>ecentralised.co —
+                    research, frameworks, and on-chain truth,
+                    pressed clean onto the page.
+                  </div>
+                </div>
+              </div>
+              <span class="bed-label">the forme · type locked in chase</span>
+            </div>
+          </div>
+
+          <!-- the lever / "devil's tail" -->
+          <button class="lever" id="lever" aria-label="Pull the press lever">
+            <span class="lever-arm"></span>
+            <span class="lever-grip">PULL</span>
+          </button>
+        </div>
+
+        <!-- counter of impressions -->
+        <div class="press-readout">
+          <div class="readout-item">
+            <span class="readout-num" id="impressionCount">0</span>
+            <span class="readout-label">impressions pulled</span>
+          </div>
+          <div class="readout-item">
+            <span class="readout-num" id="pressState">Ready</span>
+            <span class="readout-label">press status</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= THE CRAFT / WORKFLOW ================= -->
+    <section class="workflow" id="workflow">
+      <div class="section-head">
+        <span class="folio">II.</span>
+        <h2>Four motions of the hand</h2>
+        <p>
+          A page in 1450 took four deliberate steps. Our writing follows the
+          same discipline — nothing is published until each motion is complete.
+        </p>
+      </div>
+
+      <ol class="steps">
+        <li class="step" data-step="1">
+          <div class="step-glyph compose-glyph" aria-hidden="true">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <span class="step-no">i</span>
+          <h3>Compose</h3>
+          <p>
+            We pull individual letters from the case and set them, backwards,
+            into the stick. Research before narrative. Sources before claims.
+          </p>
+        </li>
+        <li class="step" data-step="2">
+          <div class="step-glyph ink-glyph" aria-hidden="true">
+            <span class="ink-ball"></span>
+          </div>
+          <span class="step-no">ii</span>
+          <h3>Ink</h3>
+          <p>
+            Leather balls dab pigment evenly across the forme. We layer
+            context until every argument carries the same dark weight.
+          </p>
+        </li>
+        <li class="step" data-step="3">
+          <div class="step-glyph press-glyph" aria-hidden="true">
+            <span class="glyph-platen"></span>
+            <span class="glyph-bar"></span>
+          </div>
+          <span class="step-no">iii</span>
+          <h3>Press</h3>
+          <p>
+            One firm pull of the bar. Editing is the impression — the moment
+            scattered type becomes a single, legible thought.
+          </p>
+        </li>
+        <li class="step" data-step="4">
+          <div class="step-glyph reveal-glyph" aria-hidden="true">
+            <span class="glyph-page"></span>
+          </div>
+          <span class="step-no">iv</span>
+          <h3>Pull the sheet</h3>
+          <p>
+            We lift the tympan and the page is yours — durable, distributable,
+            and free to be read by anyone, anywhere. Decentralised by design.
+          </p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ================= THE BROADSHEET ================= -->
+    <section class="broadsheet" id="broadsheet">
+      <div class="section-head">
+        <span class="folio">III.</span>
+        <h2>Fresh off the press</h2>
+        <p>Three sheets, still drying on the line.</p>
+      </div>
+
+      <div class="sheets">
+        <article class="sheet">
+          <span class="sheet-kicker">Frameworks</span>
+          <h3>The Liquidity Letterpress</h3>
+          <p>
+            How on-chain market structure is reset, re-inked, and re-run every
+            single block — and what that means for builders.
+          </p>
+          <span class="sheet-foot">Folio 42 · 11 min</span>
+        </article>
+        <article class="sheet">
+          <span class="sheet-kicker">Research</span>
+          <h3>Movable Capital</h3>
+          <p>
+            Treating tokens like Gutenberg's type: small, reusable units that
+            compose into something far larger than any single character.
+          </p>
+          <span class="sheet-foot">Folio 41 · 9 min</span>
+        </article>
+        <article class="sheet">
+          <span class="sheet-kicker">Essay</span>
+          <h3>The Second Gutenberg Moment</h3>
+          <p>
+            The press democratised the word. The chain democratises the ledger.
+            A long view on what gets printed into history next.
+          </p>
+          <span class="sheet-foot">Folio 40 · 14 min</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= SUBSCRIBE ================= -->
+    <section class="subscribe" id="subscribe">
+      <div class="colophon-card">
+        <span class="folio">IV.</span>
+        <h2>Reserve your impression</h2>
+        <p>
+          Join the print run. Every issue is pulled fresh and delivered before
+          the ink dries — no noise, just the page.
+        </p>
+        <form class="sub-form" id="subForm" novalidate>
+          <label class="sr-only" for="subEmail">Email address</label>
+          <input
+            id="subEmail"
+            type="email"
+            inputmode="email"
+            placeholder="you@workshop.co"
+            autocomplete="email"
+            required
+          />
+          <button type="submit" class="btn btn-ink">Set my name in type</button>
+        </form>
+        <p class="sub-note" id="subNote" role="status" aria-live="polite">
+          We press once a week. Unsubscribe with a single pull.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER / COLOPHON ================= -->
+  <footer class="colophon">
+    <div class="colophon-rule" aria-hidden="true"></div>
+    <div class="colophon-grid">
+      <div>
+        <span class="brand-mark small">D</span>
+        <p>
+          Decentralised<span class="brand-dot">.</span>co — composed in movable
+          type, distributed on open rails.
+        </p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="#press">The Press</a>
+        <a href="#workflow">The Craft</a>
+        <a href="#broadsheet">The Broadsheet</a>
+        <a href="#subscribe">Subscribe</a>
+      </nav>
+      <p class="colophon-note">
+        Set in Spectral &amp; UnifrakturCook. Pulled by hand.
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
