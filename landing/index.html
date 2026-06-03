@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Decentralised.co — Research, set in movable type</title>
+  <meta name="description" content="Decentralised.co — founder-centric, crypto-native research. Like Gutenberg's press, we set every story in movable type, ink it, and pull a clean impression for builders in 143 countries." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%2316110d'/><text x='50' y='74' font-size='66' text-anchor='middle' fill='%23efe6d2' font-family='Georgia,serif' font-weight='700'>D</text></svg>" />
+</head>
+<body>
+  <!-- Loader / press warming up -->
+  <div class="press-loader" id="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <span class="loader-letter">D</span>
+      <p class="loader-text">Warming the press&hellip;</p>
+    </div>
+  </div>
+
+  <!-- Top rule / nav -->
+  <header class="masthead-bar">
+    <a class="brand" href="#top" aria-label="Decentralised.co home">
+      <span class="brand-mark">D</span>
+      <span class="brand-words">decentralised<span class="brand-dot">.</span>co</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#process">The Process</a>
+      <a href="#specimen">Specimen</a>
+      <a href="#impressions">Impressions</a>
+      <a href="#subscribe" class="nav-cta">Join the Print Run</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main id="top">
+    <!-- =================== HERO / THE PRESS =================== -->
+    <section class="hero" id="hero">
+      <div class="hero-grain" aria-hidden="true"></div>
+
+      <div class="hero-copy">
+        <p class="kicker"><span class="kicker-no">No. 01</span> &middot; Anno MMXXVI &middot; Folio of the Decentralised Press</p>
+        <h1 class="hero-title">
+          <span class="line">Research,</span>
+          <span class="line line-frak">set in movable type.</span>
+        </h1>
+        <p class="hero-sub">
+          Five centuries ago, Gutenberg pressed knowledge out of the hands of the few.
+          We carry the same craft into Web3 — composing every story letter by letter,
+          inking it with depth, and pulling a clean impression for builders in
+          <strong>143 countries</strong>.
+        </p>
+        <div class="hero-actions">
+          <a href="#subscribe" class="btn btn-primary">Add your name to the run</a>
+          <a href="#process" class="btn btn-ghost">See how a story is pressed</a>
+        </div>
+        <p class="hero-foot"><span class="ornament">&#10086;</span> For builders. By builders. We trade eyeballs for depth.</p>
+      </div>
+
+      <!-- The interactive press -->
+      <div class="press-stage" aria-label="An interactive Gutenberg-style printing press">
+        <div class="press" id="press" data-state="idle">
+          <!-- Frame uprights -->
+          <div class="press-frame press-frame-left"></div>
+          <div class="press-frame press-frame-right"></div>
+          <div class="press-cap"></div>
+
+          <!-- The bar / lever the pressman pulls -->
+          <button class="press-bar" id="pressBar" aria-label="Pull the bar to print">
+            <span class="bar-arm"></span>
+            <span class="bar-grip"></span>
+            <span class="bar-label">Pull&nbsp;the&nbsp;bar</span>
+          </button>
+
+          <!-- The screw + platen that presses down -->
+          <div class="press-screw"></div>
+          <div class="platen" id="platen">
+            <span class="platen-face">PLATEN</span>
+          </div>
+
+          <!-- The bed (forme) with the printed sheet -->
+          <div class="press-bed">
+            <div class="forme" aria-hidden="true">
+              <!-- composed movable type, mirror image -->
+              <span class="type-row" id="typeRow"></span>
+            </div>
+            <div class="sheet" id="sheet">
+              <div class="sheet-print" id="sheetPrint">
+                <span class="sheet-brand">decentralised<span>.co</span></span>
+                <span class="sheet-tag">— impressions for the curious —</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ink ball / dabber that swings in -->
+          <div class="ink-ball" id="inkBall" aria-hidden="true">
+            <span class="ink-handle"></span>
+            <span class="ink-pad"></span>
+          </div>
+        </div>
+
+        <p class="press-hint" id="pressHint">Pull the bar &rarr; print an impression</p>
+      </div>
+    </section>
+
+    <!-- =================== MOVABLE TYPE TICKER =================== -->
+    <div class="type-ticker" aria-hidden="true">
+      <div class="ticker-track" id="tickerTrack"></div>
+    </div>
+
+    <!-- =================== THE PROCESS (4 manual steps) =================== -->
+    <section class="process" id="process">
+      <header class="section-head">
+        <p class="section-eyebrow">The pressman&rsquo;s craft</p>
+        <h2 class="section-title">Four pulls of the bar</h2>
+        <p class="section-lede">
+          A Gutenberg press never printed itself. Each sheet demanded a human hand at
+          four stations. Our research moves the same way — slow, deliberate, made by people.
+        </p>
+      </header>
+
+      <ol class="steps">
+        <li class="step" data-step="I">
+          <div class="step-figure" aria-hidden="true">
+            <div class="fig fig-compose"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          </div>
+          <div class="step-body">
+            <p class="step-no">Pull I</p>
+            <h3>Compose the type</h3>
+            <p>The compositor sets each letter by hand from the case. We gather signal the same way — primary sources, founder conversations, on-chain data — one piece at a time, mirror-image and exact.</p>
+          </div>
+        </li>
+        <li class="step" data-step="II">
+          <div class="step-figure" aria-hidden="true">
+            <div class="fig fig-ink"><span class="roller"></span></div>
+          </div>
+          <div class="step-body">
+            <p class="step-no">Pull II</p>
+            <h3>Charge the ink</h3>
+            <p>Ink balls dab the forme until every glyph is loaded. We do our inking in the edit — distilling noise into density, so a single page carries the weight of a week of reading.</p>
+          </div>
+        </li>
+        <li class="step" data-step="III">
+          <div class="step-figure" aria-hidden="true">
+            <div class="fig fig-press"><span class="plate"></span></div>
+          </div>
+          <div class="step-body">
+            <p class="step-no">Pull III</p>
+            <h3>Pull the bar</h3>
+            <p>The pressman throws his weight on the bar; the platen kisses the page. Publication is our pull — three considered articles a week, every week, with conviction behind each one.</p>
+          </div>
+        </li>
+        <li class="step" data-step="IV">
+          <div class="step-figure" aria-hidden="true">
+            <div class="fig fig-pull"><span class="paper"></span></div>
+          </div>
+          <div class="step-body">
+            <p class="step-no">Pull IV</p>
+            <h3>Pull the sheet</h3>
+            <p>The fresh impression is lifted to dry. Ours travels further than Gutenberg ever dreamed — to 250,000 readers across 143 countries, founders and funds alike.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- =================== STATS / PRESS RUN =================== -->
+    <section class="run">
+      <div class="run-rule"></div>
+      <div class="run-grid">
+        <div class="stat">
+          <span class="stat-num" data-count="143">0</span>
+          <span class="stat-label">countries on the route</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" data-count="250000" data-suffix="+">0</span>
+          <span class="stat-label">readers per year</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" data-count="3">0</span>
+          <span class="stat-label">impressions each week</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" data-count="0" data-zero="Zero">0</span>
+          <span class="stat-label">tokens shilled</span>
+        </div>
+      </div>
+      <div class="run-rule"></div>
+    </section>
+
+    <!-- =================== SPECIMEN (movable type showcase) =================== -->
+    <section class="specimen" id="specimen">
+      <header class="section-head">
+        <p class="section-eyebrow">From the type case</p>
+        <h2 class="section-title">A specimen of our hand</h2>
+        <p class="section-lede">Hover a sort to lift it from the case. Every story we print is built from pieces this small.</p>
+      </header>
+
+      <div class="type-case" id="typeCase" aria-hidden="true"></div>
+
+      <blockquote class="colophon">
+        &ldquo;Our content trades eyeballs for depth. Our KPI is the depth of our writing &amp; the actions it inspires.&rdquo;
+        <cite>— The Decentralised.co colophon</cite>
+      </blockquote>
+    </section>
+
+    <!-- =================== IMPRESSIONS (article cards) =================== -->
+    <section class="impressions" id="impressions">
+      <header class="section-head">
+        <p class="section-eyebrow">Fresh off the press</p>
+        <h2 class="section-title">Recent impressions</h2>
+        <p class="section-lede">Long-form research for people who like stories with depth, insight &amp; numbers.</p>
+      </header>
+
+      <div class="cards">
+        <article class="card">
+          <p class="card-cat">Markets</p>
+          <h3>The liquidity beneath the noise</h3>
+          <p>What on-chain flows reveal once you strip out the MEV and the mood swings.</p>
+          <span class="card-read">Read the impression &rarr;</span>
+        </article>
+        <article class="card">
+          <p class="card-cat">Infrastructure</p>
+          <h3>Rollups, mapped end to end</h3>
+          <p>A field guide to the modular stack — who profits, who pays, and who builds the rails.</p>
+          <span class="card-read">Read the impression &rarr;</span>
+        </article>
+        <article class="card">
+          <p class="card-cat">Crypto &times; AI</p>
+          <h3>Where agents meet ledgers</h3>
+          <p>The earliest business models forming at the seam between autonomy and money.</p>
+          <span class="card-read">Read the impression &rarr;</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- =================== SUBSCRIBE =================== -->
+    <section class="subscribe" id="subscribe">
+      <div class="subscribe-inner">
+        <div class="subscribe-copy">
+          <p class="section-eyebrow">Join the print run</p>
+          <h2 class="section-title">Get the next impression, still wet.</h2>
+          <p class="section-lede">
+            Three articles a week, set by hand and pressed for builders. No shilling,
+            no get-rich-quick schemes — only the dull, honest work of writing until our heads hurt.
+          </p>
+        </div>
+
+        <form class="subscribe-form" id="subscribeForm" novalidate>
+          <label class="visually-hidden" for="email">Email address</label>
+          <div class="field">
+            <input type="email" id="email" name="email" placeholder="you@buildsomething.xyz" autocomplete="email" required />
+            <button type="submit" class="btn btn-primary">Press &amp; send</button>
+          </div>
+          <p class="form-note" id="formNote" role="status">We&rsquo;ll only ink your inbox with things worth reading.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- =================== FOOTER / COLOPHON =================== -->
+  <footer class="colophon-bar">
+    <div class="colophon-grid">
+      <div class="col-brand">
+        <span class="brand-mark">D</span>
+        <p>decentralised<span class="brand-dot">.</span>co</p>
+        <p class="col-tag">Founder-centric, crypto-native media. Set in movable type since MMXXIII.</p>
+      </div>
+      <nav class="col-links" aria-label="Footer">
+        <a href="#process">The Process</a>
+        <a href="#specimen">Specimen</a>
+        <a href="#impressions">Impressions</a>
+        <a href="#subscribe">Subscribe</a>
+      </nav>
+      <p class="col-fine">
+        Composed &amp; pressed as a tribute to Johannes Gutenberg, c.&nbsp;1440.<br />
+        A landing-page concept. Not affiliated branding — built for the love of the craft.
+      </p>
+    </div>
+    <p class="press-credit">&#10086; Pulled by hand &#10087;</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
