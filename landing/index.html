@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>decentralised.co — A press, re-pressed.</title>
+  <meta name="description" content="Independent research on crypto, capital and the networks rewriting them. Hand-set in the spirit of Gutenberg, distributed by the internet." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&family=UnifrakturMaguntia&family=JetBrains+Mono:wght@500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Paper grain + ink-bleed filters live in a hidden SVG, applied via CSS -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="paper-grain">
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" />
+        <feColorMatrix values="0 0 0 0 0.10
+                               0 0 0 0 0.08
+                               0 0 0 0 0.05
+                               0 0 0 0.18 0" />
+      </filter>
+      <filter id="ink-bleed" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" />
+        <feDisplacementMap in="SourceGraphic" scale="1.2" />
+      </filter>
+      <filter id="ink-bleed-strong" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="11" />
+        <feDisplacementMap in="SourceGraphic" scale="2.4" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Persistent top rail: a thin bed sliding under the press as you scroll -->
+  <div class="rail" aria-hidden="true">
+    <div class="rail__bed" id="railBed"></div>
+  </div>
+
+  <!-- Folio / nav -->
+  <header class="folio">
+    <a class="folio__mark" href="#">
+      <span class="folio__d">D</span><span class="folio__dot">·</span><span class="folio__co">CO</span>
+    </a>
+    <nav class="folio__nav" aria-label="primary">
+      <a href="#manifesto">Manifesto</a>
+      <a href="#broadsheet">Broadsheet</a>
+      <a href="#bed">Research</a>
+      <a href="#bar">Subscribe</a>
+    </nav>
+    <div class="folio__meta">
+      <span>Vol. IX</span><span class="folio__rule"></span><span>MMXXVI</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- ─────────────────────────────── 1. THE FORME ─────────────────────────────── -->
+    <section class="forme" id="forme" aria-label="The Forme">
+      <div class="forme__paper" aria-hidden="true"></div>
+
+      <div class="forme__inner">
+        <div class="forme__left">
+          <p class="kicker"><span class="kicker__dot">●</span> Hand-set since two-thousand-and-eighteen</p>
+          <h1 class="masthead">
+            <span class="masthead__sup">A press,</span>
+            <span class="masthead__main" aria-hidden="true">
+              <!-- Movable-type sorts. Each glyph sits in its own block.
+                   Mirrored on load (as a real forme would be), then flips and stamps. -->
+              <span class="forme-row" id="formeRow">
+                <span class="sort" data-letter="D">D</span><span class="sort" data-letter="E">E</span><span class="sort" data-letter="C">C</span><span class="sort" data-letter="E">E</span><span class="sort" data-letter="N">N</span><span class="sort" data-letter="T">T</span><span class="sort" data-letter="R">R</span><span class="sort" data-letter="A">A</span><span class="sort" data-letter="L">L</span><span class="sort" data-letter="I">I</span><span class="sort" data-letter="S">S</span><span class="sort" data-letter="E">E</span><span class="sort sort--dot" data-letter=".">.</span><span class="sort" data-letter="C">C</span><span class="sort" data-letter="O">O</span>
+              </span>
+            </span>
+            <span class="visually-hidden">decentralised.co</span>
+            <span class="masthead__sub">re-pressed.</span>
+          </h1>
+
+          <p class="lede">
+            Independent research on crypto, capital and the networks
+            rewriting them. <em>Composed</em> the slow way — one letter,
+            one argument, one impression at a time — and distributed
+            instantly to twenty-three thousand readers.
+          </p>
+
+          <div class="cta-row">
+            <a class="btn btn--ink" href="#bar">Subscribe — it's free</a>
+            <a class="btn btn--ghost" href="#broadsheet">Read the latest issue →</a>
+          </div>
+
+          <ul class="press-stats" aria-label="House numbers">
+            <li><strong>23,142</strong><span>readers</span></li>
+            <li><strong>184</strong><span>essays in print</span></li>
+            <li><strong>1 / week</strong><span>cadence, religiously</span></li>
+          </ul>
+        </div>
+
+        <div class="forme__right">
+          <!-- The press itself, drawn in SVG. Side elevation, c. 1450. -->
+          <figure class="press" aria-label="A working press. Click the bar to print.">
+            <svg class="press__svg" viewBox="0 0 420 620" role="img" aria-labelledby="pressTitle">
+              <title id="pressTitle">A 15th-century Gutenberg-style press, drawn from the side.</title>
+
+              <!-- Floorboards -->
+              <g class="press__floor">
+                <rect x="0" y="600" width="420" height="20" />
+                <line x1="40" y1="600" x2="40" y2="620" />
+                <line x1="120" y1="600" x2="120" y2="620" />
+                <line x1="220" y1="600" x2="220" y2="620" />
+                <line x1="320" y1="600" x2="320" y2="620" />
+              </g>
+
+              <!-- Ceiling brace (the press is wedged between floor and ceiling) -->
+              <rect class="press__ceiling" x="50" y="0" width="320" height="14" />
+
+              <!-- Two upright cheeks of oak -->
+              <rect class="press__cheek" x="70" y="14" width="28" height="586" />
+              <rect class="press__cheek" x="322" y="14" width="28" height="586" />
+
+              <!-- Crossbeam at top, with the screw housing -->
+              <rect class="press__beam" x="70" y="80" width="280" height="42" />
+              <rect class="press__beam press__beam--dark" x="70" y="80" width="280" height="6" />
+
+              <!-- Screw housing (the 'nut') -->
+              <rect class="press__nut" x="180" y="122" width="60" height="34" rx="2" />
+
+              <!-- The big wooden screw -->
+              <g id="pressScrew">
+                <rect class="press__screw" x="200" y="156" width="20" height="190" />
+                <!-- Helical threads suggested by stacked ellipses -->
+                <g class="press__threads">
+                  <ellipse cx="210" cy="170" rx="14" ry="3" />
+                  <ellipse cx="210" cy="186" rx="14" ry="3" />
+                  <ellipse cx="210" cy="202" rx="14" ry="3" />
+                  <ellipse cx="210" cy="218" rx="14" ry="3" />
+                  <ellipse cx="210" cy="234" rx="14" ry="3" />
+                  <ellipse cx="210" cy="250" rx="14" ry="3" />
+                  <ellipse cx="210" cy="266" rx="14" ry="3" />
+                  <ellipse cx="210" cy="282" rx="14" ry="3" />
+                  <ellipse cx="210" cy="298" rx="14" ry="3" />
+                  <ellipse cx="210" cy="314" rx="14" ry="3" />
+                  <ellipse cx="210" cy="330" rx="14" ry="3" />
+                </g>
+
+                <!-- Hub where the bar joins the screw -->
+                <circle class="press__hub" cx="210" cy="346" r="22" />
+                <circle class="press__hub press__hub--inner" cx="210" cy="346" r="10" />
+
+                <!-- The bar (lever) the printer pulls -->
+                <g id="pressBar" class="press__bar-group">
+                  <rect class="press__bar" x="210" y="340" width="170" height="12" rx="3" />
+                  <circle class="press__bar-knob" cx="378" cy="346" r="14" />
+                  <circle class="press__bar-knob press__bar-knob--shine" cx="374" cy="343" r="4" />
+                </g>
+
+                <!-- Platen (the flat plate that descends) -->
+                <g id="pressPlaten" class="press__platen-group">
+                  <rect class="press__platen" x="120" y="370" width="180" height="22" />
+                  <rect class="press__platen press__platen--shadow" x="120" y="390" width="180" height="4" />
+                </g>
+              </g>
+
+              <!-- Rails / bed where the forme slides in and out -->
+              <rect class="press__rail" x="60" y="470" width="300" height="6" />
+              <g id="pressBed" class="press__bed-group">
+                <rect class="press__bed" x="120" y="438" width="180" height="34" rx="2" />
+                <!-- The little forme on the bed, with two lines of type -->
+                <g class="press__forme-on-bed">
+                  <rect x="130" y="446" width="160" height="8" />
+                  <rect x="130" y="458" width="120" height="8" />
+                </g>
+                <!-- Tympan/frisket hinge on the right -->
+                <rect class="press__tympan" x="296" y="436" width="6" height="38" />
+              </g>
+
+              <!-- Pulled sheet emerging from the bed -->
+              <g id="pressSheet" class="press__sheet-group" aria-hidden="true">
+                <rect class="press__sheet" x="36" y="500" width="120" height="84" />
+                <line class="press__sheet-rule" x1="44" y1="514" x2="148" y2="514" />
+                <line class="press__sheet-rule" x1="44" y1="522" x2="140" y2="522" />
+                <line class="press__sheet-rule" x1="44" y1="530" x2="146" y2="530" />
+                <line class="press__sheet-rule" x1="44" y1="546" x2="120" y2="546" />
+                <line class="press__sheet-rule" x1="44" y1="554" x2="132" y2="554" />
+                <line class="press__sheet-rule" x1="44" y1="562" x2="100" y2="562" />
+              </g>
+
+              <!-- A pair of leather ink-balls resting on the bed -->
+              <g class="press__inkballs" aria-hidden="true">
+                <ellipse cx="370" cy="498" rx="20" ry="14" />
+                <rect x="362" y="498" width="16" height="36" rx="3" />
+                <ellipse cx="346" cy="520" rx="18" ry="12" />
+                <rect x="338" y="520" width="16" height="34" rx="3" />
+              </g>
+            </svg>
+
+            <figcaption class="press__caption">
+              <button class="press__pull" id="pressPull" type="button" aria-label="Pull the bar to print">
+                <span>Pull the bar →</span>
+              </button>
+              <span class="press__hint">An impression is one essay.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="forme__rule" aria-hidden="true"></div>
+    </section>
+
+    <!-- ─────────────────────────────── 2. INK THE TYPE ─────────────────────────────── -->
+    <section class="ink" id="manifesto" aria-label="Manifesto">
+      <p class="section-tag">II · Ink the Type</p>
+      <h2 class="section-title">
+        Knowledge wants to be <em>set</em>, then <em>set free</em>.
+      </h2>
+      <div class="ink__columns">
+        <p class="ink__lede">
+          In 1450, an unknown goldsmith from Mainz rearranged six dozen
+          metal blocks and broke a thousand-year monopoly on what could
+          be read, by whom, and at what price. Books fell from a year's
+          wages to a week's. Ideas that had whispered between
+          monasteries began to shout between cities.
+        </p>
+        <p>
+          We do roughly the same job, with roughly the same tools — only
+          the <em>type</em> is now public ledgers, the <em>forme</em> is
+          a research note, and the <em>press</em> is a server in
+          Frankfurt that prints to every inbox at once.
+        </p>
+        <p>
+          decentralised.co exists to make the moving parts of the
+          on-chain economy as legible as a page of Garamond. We do not
+          chase ticker symbols. We compose arguments. We try to be wrong
+          slowly, and right durably.
+        </p>
+        <p class="ink__sign">
+          — <span class="smallcaps">The House</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────── 3. THE BROADSHEET ─────────────────────────────── -->
+    <section class="broadsheet" id="broadsheet" aria-label="The Broadsheet">
+      <header class="broadsheet__head">
+        <p class="section-tag">III · The Broadsheet</p>
+        <div class="broadsheet__masthead">
+          <span class="broadsheet__edition">No. 184</span>
+          <h2 class="broadsheet__title">THE DAILY FORME</h2>
+          <span class="broadsheet__date">Wed. III. June MMXXVI</span>
+        </div>
+        <p class="broadsheet__sub">
+          " Fairly printed, freely distributed. Setting the on-chain
+          economy in moveable type since the second halving. "
+        </p>
+      </header>
+
+      <div class="broadsheet__grid">
+        <article class="story story--lede">
+          <p class="story__rubric">Lead · Macro</p>
+          <h3 class="story__head">
+            <span class="dropcap">S</span>tablecoins, the
+            quiet sovereign of the cycle.
+          </h3>
+          <p class="story__byline">By <span class="smallcaps">Joel John</span> · 14 min read</p>
+          <p class="story__body">
+            They were meant to be the boring corner of the room. Then
+            they ate the remittance business, the FX desk, and a non-
+            trivial slice of T-Bill demand. We trace the float from a
+            Lagos kiosk to a treasury in Singapore, and ask the
+            question every central banker is now whispering:
+            <em>who exactly is the issuer of last resort?</em>
+          </p>
+          <a class="story__more" href="#">Read the impression →</a>
+        </article>
+
+        <article class="story">
+          <p class="story__rubric">Infrastructure</p>
+          <h3 class="story__head">
+            <span class="dropcap">R</span>ollups grew up. The bill came due.
+          </h3>
+          <p class="story__byline">By <span class="smallcaps">Saurabh Deshpande</span> · 11 min</p>
+          <p class="story__body">
+            Sequencer revenue, data-availability fees, and the awkward
+            economics of a base layer you no longer need every block.
+          </p>
+          <a class="story__more" href="#">Read →</a>
+        </article>
+
+        <article class="story">
+          <p class="story__rubric">Markets</p>
+          <h3 class="story__head">
+            <span class="dropcap">P</span>erp DEXs are eating the centralised lunch.
+          </h3>
+          <p class="story__byline">By <span class="smallcaps">Siddharth</span> · 9 min</p>
+          <p class="story__body">
+            Why a handful of order-book chains crossed the chasm this
+            year, and what it does to the prime-brokerage stack.
+          </p>
+          <a class="story__more" href="#">Read →</a>
+        </article>
+
+        <article class="story story--tall">
+          <p class="story__rubric">Essay</p>
+          <h3 class="story__head">
+            <span class="dropcap">T</span>he twelve-month case for boring AI x crypto.
+          </h3>
+          <p class="story__byline">By <span class="smallcaps">The House</span> · 18 min</p>
+          <p class="story__body">
+            Compute markets, inference receipts, and a quieter thesis
+            than the one being shouted on stage: this is plumbing, not
+            performance art.
+          </p>
+          <a class="story__more" href="#">Read →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────── 4. RUN THE BED ─────────────────────────────── -->
+    <section class="bed" id="bed" aria-label="Featured research">
+      <header class="bed__head">
+        <p class="section-tag">IV · Run the Bed</p>
+        <h2 class="section-title">From the archive, slid back under the platen.</h2>
+        <p class="bed__hint" aria-hidden="true">↔ drag to slide the bed</p>
+      </header>
+
+      <div class="bed__rail" id="bedRail">
+        <div class="bed__track">
+          <a class="card" href="#">
+            <span class="card__num">001</span>
+            <h4>The unbundling of the bank</h4>
+            <p>Five charts on where deposit, payment and credit have
+              already drifted apart.</p>
+            <span class="card__meta">Banking · 22 min</span>
+          </a>
+          <a class="card" href="#">
+            <span class="card__num">002</span>
+            <h4>A taxonomy of restaking</h4>
+            <p>Operator, AVS, slashing — and which of the three is
+              actually being priced.</p>
+            <span class="card__meta">Infra · 16 min</span>
+          </a>
+          <a class="card" href="#">
+            <span class="card__num">003</span>
+            <h4>India, on-chain</h4>
+            <p>UPI rails meet stablecoin rails. A field note from
+              Bangalore, Lagos and Buenos Aires.</p>
+            <span class="card__meta">Macro · 19 min</span>
+          </a>
+          <a class="card" href="#">
+            <span class="card__num">004</span>
+            <h4>Founders as forme-setters</h4>
+            <p>What ten years of seed cheques taught us about who
+              ships, and who composes.</p>
+            <span class="card__meta">Venture · 14 min</span>
+          </a>
+          <a class="card" href="#">
+            <span class="card__num">005</span>
+            <h4>Liquidity, in three weights</h4>
+            <p>Spot, perps, RFQ — and the curious dance between them
+              during stress.</p>
+            <span class="card__meta">Markets · 12 min</span>
+          </a>
+          <a class="card" href="#">
+            <span class="card__num">006</span>
+            <h4>The on-chain GDP</h4>
+            <p>A first attempt at national accounts for a network
+              that doesn't have a nation.</p>
+            <span class="card__meta">Data · 25 min</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────── 5. PULL THE BAR ─────────────────────────────── -->
+    <section class="bar" id="bar" aria-label="Subscribe">
+      <div class="bar__inner">
+        <div class="bar__copy">
+          <p class="section-tag">V · Pull the Bar</p>
+          <h2 class="section-title">
+            One impression a week. <br />Straight from the press to your inbox.
+          </h2>
+          <p class="bar__lede">
+            Free. Long-form. No tracking pixels, no "<em>5 alpha
+            takes</em>", no engagement bait. Just the week's best
+            argument, hand-set by the house.
+          </p>
+          <ul class="bar__list">
+            <li>↳ Weekly long-read, Sundays at 09:00 GMT</li>
+            <li>↳ Monthly data dossier, charts included</li>
+            <li>↳ Quarterly print issue, posted in cardboard</li>
+          </ul>
+        </div>
+
+        <form class="bar__lever" id="leverForm" novalidate>
+          <div class="lever" id="lever" aria-hidden="true">
+            <div class="lever__post"></div>
+            <div class="lever__arm" id="leverArm">
+              <div class="lever__handle"></div>
+            </div>
+            <div class="lever__platen" id="leverPlaten"></div>
+            <div class="lever__sheet" id="leverSheet">
+              <span class="lever__sheet-line"></span>
+              <span class="lever__sheet-line"></span>
+              <span class="lever__sheet-line lever__sheet-line--short"></span>
+            </div>
+          </div>
+
+          <label class="bar__label" for="leverEmail">
+            <span class="bar__label-text">Your e-mail, please</span>
+            <input
+              type="email"
+              id="leverEmail"
+              name="email"
+              placeholder="setter@printinghouse.co"
+              autocomplete="email"
+              required
+            />
+          </label>
+
+          <button type="submit" class="btn btn--ink btn--lg" id="leverSubmit">
+            Pull the bar — print my first issue
+          </button>
+          <p class="bar__assurance" id="leverStatus" aria-live="polite">
+            Unsubscribe with a single click. The forme is unlocked any
+            time.
+          </p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────── 6. COLOPHON ─────────────────────────────── -->
+    <footer class="colophon" id="colophon" aria-label="Colophon">
+      <div class="colophon__rule" aria-hidden="true">
+        <span>❦</span>
+      </div>
+      <div class="colophon__grid">
+        <div class="colophon__block">
+          <h4>The House</h4>
+          <p>
+            decentralised.co is composed in&nbsp;Bangalore, inked
+            in&nbsp;Dubai, and bound in&nbsp;London. The forme is
+            unlocked weekly.
+          </p>
+        </div>
+        <div class="colophon__block">
+          <h4>Read</h4>
+          <ul>
+            <li><a href="#">Latest issue</a></li>
+            <li><a href="#">Archive</a></li>
+            <li><a href="#">Data dossiers</a></li>
+            <li><a href="#">Print quarterly</a></li>
+          </ul>
+        </div>
+        <div class="colophon__block">
+          <h4>Follow</h4>
+          <ul>
+            <li><a href="#">Twitter / X</a></li>
+            <li><a href="#">LinkedIn</a></li>
+            <li><a href="#">RSS — the original feed</a></li>
+            <li><a href="#">research@decentralised.co</a></li>
+          </ul>
+        </div>
+        <div class="colophon__block">
+          <h4>Colophon</h4>
+          <p>
+            Set in EB&nbsp;Garamond and IM&nbsp;Fell English. Display
+            cuts in UnifrakturMaguntia. Composed by hand for the web in
+            <span class="smallcaps">MMXXVI</span>.
+          </p>
+        </div>
+      </div>
+      <p class="colophon__mark">
+        <span class="smallcaps">Printed in this house</span>
+        &nbsp;·&nbsp; Vol.&nbsp;IX &nbsp;·&nbsp; № 184 &nbsp;·&nbsp;
+        © decentralised.co
+      </p>
+    </footer>
+  </main>
+
+  <script src="./script.js" defer></script>
+</body>
+</html>
